@@ -1,0 +1,52 @@
+.home-head strong.cut{max-width:calc(100% - 200px)}
+.chats.workbench{padding:0 10px 18px;background:var(--bg)}
+.dark .chats.workbench{background:#000}
+.student-banner{position:relative;display:flex;align-items:center;isolation:isolate;min-height:118px;overflow:hidden;padding:20px;
+  border-radius:11px;border:1px solid #4280bd1a;background:linear-gradient(115deg,#eff6ff,#d8ecff 65%,#e9e8ff);color:#3975ae}
+.dark .student-banner{filter:brightness(.9)}
+.student-banner>div{position:relative;z-index:1}
+.student-banner strong{display:block;font-size:21px;line-height:1.25;letter-spacing:.4px;font-weight:650;
+  background:linear-gradient(105deg,#197bd8 8%,#4e70ce 53%,#9255c2);background-clip:text;-webkit-background-clip:text;color:transparent}
+.student-banner p{margin-top:9px;font-size:12px;line-height:1.6}
+.student-banner svg{position:absolute;right:0;width:45%;max-height:100%}
+.work-apps{margin-top:10px;padding:14px 0 20px;background:var(--paper);border-radius:10px}
+.work-apps h3{margin:0 12px 17px;color:var(--muted);font-weight:500;font-size:14px}
+.work-tile{width:25%;padding:4px 0;vertical-align:top;flex-direction:column;gap:9px;font-size:14px;white-space:nowrap}
+.work-tile>i{display:grid;place-items:center;background:linear-gradient(20deg,#1fb751,#4ac96c);width:46px;height:46px;border-radius:9px;color:white}
+.student-import-page .page-body{padding:9px 12px 14px}
+.import-excel,.import-item{border-radius:10px;overflow:hidden;background:var(--pref-cell)}
+.import-excel{padding:15px}
+.import-excel>div,.import-caption,.import-count,.import-pages{display:flex;align-items:center;justify-content:space-between}
+.import-excel>div{gap:11px}
+.import-excel b{font-size:16px}
+.import-excel p{margin-top:2px;font-size:12px;color:var(--summary)}
+.dark .import-excel p{color:#a5a8ae}
+.import-excel .import-feedback{margin:10px 0 0;font-size:13px;color:var(--green);overflow-wrap:anywhere}
+.import-excel .import-feedback.danger{color:var(--red)}
+.import-excel button,.import-count button,.import-pages button{font-size:14px;min-height:39px}
+.import-excel .upload-excel{width:100%;border-radius:6px;background:var(--active);color:var(--blue);margin-top:15px;font-size:15px}
+.import-excel .import-help{margin-top:10px;line-height:1.55}
+.import-count{padding:7px 3px 4px;color:var(--summary);font-size:14px}
+.dark .import-count{color:#a5a8ae}
+.import-count button{gap:3px}
+.import-item+.import-item{margin-top:12px}
+.import-caption{min-height:39px;margin:0 0 0 15px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--pref-rule)}
+.import-caption button{width:45px;height:39px}
+.import-item .field{background:transparent;min-height:45px;padding:7px 15px;font-size:15px}
+.import-item .field input{min-height:30px}
+.import-item .field>span{width:74px}
+.import-item .field select{text-align:left;align-self:stretch}
+.import-class .grow{line-height:1.5;overflow-wrap:anywhere}
+.import-class svg,.import-class.unbound .grow{color:var(--muted)}
+.import-class small{display:block;color:var(--blue);margin-top:2px}
+.import-item .field input[aria-invalid=true]::placeholder{color:var(--red)}
+.import-pages:not(:empty){margin:10px 0;font-size:13px;color:var(--muted)}
+.import-pages>*{min-width:60px;text-align:center}
+.import-footer{padding:12px 15px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--nav)}
+.import-footer button{width:100%;min-height:45px;border-radius:6px;background:#3387f8;font-weight:600}
+@media(max-width:335px){
+  .student-banner{padding:16px}
+  .import-excel{padding:12px}
+  .import-excel>div{gap:7px}
+  .import-excel p{font-size:11px}
+}

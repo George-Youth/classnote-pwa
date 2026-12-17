@@ -1,0 +1,51 @@
+/* The shortcut row scrolls away with the conversation list. */
+body{--menu-paper:#fff;--menu-rule:#e9e9eb;--chip:#62666d;--filter-selected:#eaf2ff;--marks-blue:#2778e5;--marked:#efa410}
+body.dark{--menu-paper:#262729;--menu-rule:#3c3d40;--chip:#939499;--filter-selected:#293a56;--marks-blue:#3b8cff;--marked:#ffc54a}
+.filter-bar{display:flex;height:48px;background:var(--pinned);position:relative;align-items:stretch}
+.filter-bar:after{content:"";height:1px;transform:scaleY(.5);background:var(--divider);position:absolute;bottom:0;left:14px;right:14px}
+.filter-bar button{position:relative;gap:6px;color:var(--chip);font-size:13px;padding:4px 3px 0;flex:1;min-width:0;white-space:nowrap}
+.filter-bar button+button:before{content:"";position:absolute;width:1px;height:12px;left:0;background:var(--menu-rule);transform:scaleX(.55)}
+.filter-bar .filtered{color:var(--marks-blue)}
+.filter-bar .long-filter{flex:1.65}
+.filter-trigger svg:last-child{margin-left:-3px;stroke-width:2.6}
+.filter-trigger.expanded{opacity:.58}
+.filter-trigger.expanded svg:last-child{transform:rotate(180deg)}
+.filter-pop,.chat-pop{background:transparent}
+.filter-pop .surface,.chat-pop .surface{position:absolute;background:var(--menu-paper);border-radius:8px;overflow:auto;box-shadow:0 5px 18px #0002,inset 0 0 0 .5px #7773;overscroll-behavior:contain;scrollbar-width:none}
+.filter-pop .surface{width:min(224px,calc(100vw - 16px));padding:0 4px}
+.filter-pop .surface::-webkit-scrollbar,.mark-body::-webkit-scrollbar{display:none}
+.filter-option,.chat-pop .menu-item{display:flex;position:relative;justify-content:flex-start;width:100%;height:48px;min-height:48px;gap:12px;padding:0 16px;text-align:left;font-size:16px;background:transparent;border:none}
+.filter-option+.filter-option:before,.chat-pop .menu-item+.menu-item:before,.mark-row+.mark-row:before{content:"";position:absolute;top:0;left:12px;right:12px;height:1px;transform:scaleY(.5);background:var(--menu-rule)}
+.filter-option svg,.mark-row svg:first-child{color:var(--chip)}
+.filter-option.chosen,.filter-option.chosen svg,.filter-option.manage-link,.filter-option.manage-link svg{color:var(--marks-blue)}
+.filter-option.chosen{background:linear-gradient(var(--filter-selected),var(--filter-selected)) center/100% calc(100% - 8px) no-repeat;border-radius:10px}
+.filter-option:active,.chat-pop .menu-item:active,.mark-row:active{background:var(--press)}
+.chat-pop .surface{width:120px;border-radius:6px;max-height:min(240px,calc(100% - var(--safe-top) - 16px));scrollbar-width:thin}
+.chat-pop .menu-item{white-space:nowrap}
+.chat-pop .menu-item+.menu-item:before{left:16px;right:16px}
+.chat-row.pressing{background:#dedfe1;opacity:1}
+.dark .chat-row.pressing{background:#2b2c2e}
+.chat-star{display:flex;flex:none}
+.chat-star svg{fill:var(--marked);color:var(--marked);margin:0 1px}
+.chat-star+svg{margin-left:2px}
+.marks{background:#0009}
+.marks .surface{display:flex;flex-direction:column;height:auto;max-height:69%;background:var(--bg);border-radius:12px 12px 0 0;overflow:hidden}
+.dark .marks .surface{background:#191919}
+.sheet-handle{height:36px;flex:none;touch-action:none;padding-top:13px;cursor:grab}
+.sheet-handle i{display:block;margin:auto;width:36px;height:4px;border-radius:4px;background:#c6c7c9}
+.dark .sheet-handle i{background:#48494c}
+.mark-body{padding:0 20px 12px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.mark-card{background:var(--menu-paper);border-radius:6px;overflow:hidden}
+.mark-heading,.mark-row{position:relative;display:flex;width:100%;justify-content:space-between;align-items:center;height:54px;gap:12px;padding:0 16px}
+.mark-heading{height:49px;padding:8px 0 0;color:var(--muted);font-size:13px;font-weight:500}
+.mark-heading .blue{gap:4px;height:40px;color:var(--marks-blue)}
+.mark-row+.mark-row:before{left:48px;right:16px}
+.mark-row.selected svg:last-child{color:var(--marks-blue);stroke-width:2.5}
+.mark-row.selected[data-do=markChat] svg:first-child{fill:var(--marked);color:var(--marked)}
+.manage-bottom{width:100%;color:var(--marks-blue);height:48px;font-size:14px}
+.label-editor{display:flex;align-items:center;min-height:54px;padding:0 10px 0 16px}
+.label-editor+.label-editor{border-top:1px solid var(--line)}
+.label-editor button:first-child{flex:1;min-width:0;gap:10px;min-height:54px}
+.label-editor small,.label-editor svg{color:var(--muted);flex:none}
+.label-editor .ib svg{color:var(--red)}
+@media(min-width:820px){.marks .surface{border-radius:12px;max-height:min(78%,580px)}}

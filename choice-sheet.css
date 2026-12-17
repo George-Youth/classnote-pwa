@@ -1,0 +1,45 @@
+/* The field stays in place while the options use the same sheet as menus. */
+#layers select:not([multiple]):is(:not([size]),[size="1"],[size="0"]){
+  -webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis;
+  padding-right:23px;background-repeat:no-repeat;background-position:right 1px center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%238d9199' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+#layers .pm-picker select,#layers .rm-filters select{background-position:right 9px center;padding-right:32px}
+#layers .gender-field select:disabled{background-image:none;padding-right:0;cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.gender-hint{font-size:12px;line-height:20px;color:var(--muted);margin-left:10px}
+#layers select:focus-visible{outline:2px solid var(--blue);outline-offset:1px;border-radius:4px}
+.choice-sheet{--sheet-dim:#0007}
+.choice-sheet .surface{display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom,0px)}
+.choice-head{
+  flex:none;text-align:center;font-size:16px;font-weight:600;line-height:24px;
+  padding:16px 18px;border-bottom:1px solid var(--line)
+}
+.choice-filter{padding:10px 16px;flex:none}
+.choice-filter label.search{background:var(--bg);height:37px;border-radius:8px}
+.choice-filter input{height:100%}
+.choice-options{flex:0 1 auto;position:relative;overflow-anchor:none}
+.choice-row{
+  display:flex;justify-content:flex-start;width:100%;text-align:left;gap:10px;position:relative;
+  min-height:53px;padding:13px 20px;font-size:16px;line-height:1.5
+}
+.choice-row span{flex:1;min-width:0;overflow-wrap:anywhere}
+.choice-row+.choice-row::before{
+  content:"";position:absolute;top:0;left:20px;right:0;height:1px;background:var(--line);transform:scaleY(.65)
+}
+.choice-row[aria-selected=true],.choice-add{color:var(--blue)}
+.choice-row[aria-selected=true]{font-weight:500}
+.choice-row[aria-selected=true] svg:last-child{stroke-width:2.35}
+.choice-row:disabled{color:var(--muted);cursor:default}
+.choice-row:enabled:active,.choice-sheet .cancel:active{opacity:1;background-color:var(--press)}
+.choice-group{padding:7px 20px;background:var(--bg);color:var(--nav-text);font-size:13px}
+.choice-empty{text-align:center;color:var(--muted);font-size:15px;padding:30px 10px}
+.choice-sheet .cancel{flex:none;border-bottom:0}
+@media (hover:hover){
+  .choice-row:enabled:hover,.choice-sheet .cancel:hover{background-color:var(--press)}
+}
+@media (max-height:430px){
+  .choice-head{padding:9px 14px}
+  .choice-filter{padding:6px 14px}
+  .choice-row{min-height:45px;padding:10px 16px}
+  .choice-sheet .cancel{min-height:49px}
+}

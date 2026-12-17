@@ -1,0 +1,190 @@
+.sb-home {padding:0 16px;color:var(--ink)}
+.sb-caption {
+  display:flex;align-items:flex-end;
+  height:39px;padding:0 16px 4px;
+  font-size:14px;font-weight:500;color:var(--muted);
+  border-top:1px solid var(--divider);
+}
+.sb-home .sb-caption {border:0;padding-left:0;font-size:13px;height:37px}
+.sb-entry,.sb-member {
+  display:flex;width:100%;height:60px;
+  align-items:center;justify-content:flex-start;
+  gap:12px;padding:0 16px;position:relative;
+  font-size:16px;text-align:left;
+}
+.sb-home .sb-entry {padding:0}
+.sb-home .directory-person{padding:0}
+.sb-home .directory-person:before{left:44px;right:0}
+.directory-person small,.contact-detail small,.sender-archive small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.directory-self{font-size:14px;color:var(--muted)}
+.sb-home .sb-entry:last-child {border-bottom:1px solid var(--divider)}
+.sb-entry i,.sb-member .ava {
+  flex:none;width:36px;height:36px;border-radius:5px;
+}
+.sb-entry i {
+  display:grid;place-items:center;
+  background:#26b858;color:white;
+  --sb-hole:#2fc15a;
+}
+.sb-home .sb-entry i {background:linear-gradient(35deg,#19b846,#46ca6a)}
+.sb-member+.sb-member:before,.sb-home .sb-entry+.sb-entry:before {
+  content:"";height:1px;position:absolute;top:0;left:62px;right:16px;
+  background:var(--divider);transform:scaleY(.5);
+}
+.sb-home .sb-entry+.sb-entry:before {left:44px;right:0}
+.sb-entry:active,.sb-member:active {background:var(--press)}
+.student-list-page .surface,.student-list-page header {background:var(--list)}
+.student-list-page header strong {line-height:21px;font-weight:600}
+.student-list-page header strong small {
+  --sb-hole:var(--list);
+  display:flex;align-items:center;gap:2px;
+  font-size:11px;line-height:16px;font-weight:400;
+}
+.student-list-page header .ib {width:48px;height:48px}
+.student-list-page header [data-do=searchStudents] {margin-left:auto}
+.student-list-page .sb-add {width:64px;padding-right:4px;font-size:15px}
+.sb-tabs {
+  display:flex;flex:none;height:48px;border-bottom:1px solid var(--divider);
+  position:relative;
+}
+.sb-tabs:before {
+  content:"";position:absolute;width:1px;height:31px;left:50%;
+  top:8px;background:var(--divider);
+}
+.sb-tabs button {flex:1;font-size:14px;color:var(--muted)}
+.sb-tabs button:first-child {color:var(--blue);box-shadow:0 -2px inset var(--blue)}
+.sb-filter {
+  display:flex;gap:6px;padding:0 16px;width:100%;height:44px;
+  justify-content:flex-start;color:var(--muted);font-size:13px;
+  border-bottom:1px solid var(--divider);
+}
+.student-list-page .sb-entry {min-height:60px;height:auto;overflow-wrap:anywhere}
+.sb-member .grow {display:flex;flex-direction:column;gap:3px}
+.sb-line {display:flex;align-items:center;line-height:20px}
+.sb-line small {flex:none;font-size:12px;color:var(--green)}
+.sb-line svg {color:#edac23;margin-left:auto}
+.sb-code {line-height:17px;font-size:14px;color:var(--subtle)}
+.sb-more {display:flex;width:100%;height:48px;color:var(--blue);font-size:14px}
+
+.student-detail-page .page-body {padding:8px 12px 22px}
+.sb-card,.sb-fields {
+  background:var(--pref-cell);border-radius:6px;overflow:hidden;
+}
+.sb-card {
+  display:grid;width:100%;grid-template-columns:minmax(0,1fr) 54px;
+  align-items:start;row-gap:36px;padding:16px;text-align:left;
+}
+.sb-brand {
+  --sb-hole:var(--pref-cell);
+  display:flex;align-items:center;gap:1px;
+  color:var(--muted);font-size:17px;font-weight:500;
+}
+.sb-brand svg {color:#1bad35}
+.sb-card .ava {width:54px;height:54px;border-radius:9px}
+.sb-identity {grid-column:1/-1;min-width:0}
+.sb-nick {
+  display:flex;align-items:center;gap:5px;
+  font-size:22px;font-weight:500;line-height:25px;
+}
+.sb-wechat-name {margin-top:5px;font-size:14px;line-height:17px;color:var(--nav-text)}
+.sb-fields {margin-top:12px;padding:0 16px}
+.sb-field {
+  display:flex;width:100%;min-height:50px;
+  align-items:center;padding:10px 0;gap:4px;position:relative;
+  font-size:16px;text-align:left;overflow-wrap:anywhere;
+}
+button.sb-field {min-height:45px}
+.sb-field-title {width:86px;flex:none}
+.sb-field .grow {white-space:pre-wrap}
+.sb-tags {display:flex;flex-wrap:wrap;gap:9px 8px}
+.sb-field:has(.sb-tags span) .sb-field-title {align-self:flex-start;padding-top:5px}
+.sb-tags span {
+  max-width:100%;padding:5px 8px;border-radius:4px;font-size:15px;
+  background:var(--bg);color:var(--nav-text);
+}
+.dark .sb-tags span {background:#28292b;color:#bfc0c3}
+.sb-field svg {color:var(--pref-next);margin-right:-7px;stroke-width:2}
+.sb-field+.sb-field:before {
+  content:"";height:1px;position:absolute;top:0;left:0;right:0;
+  transform:scaleY(.5);background:var(--pref-rule);
+}
+.sb-footer {
+  flex:none;display:grid;grid-template-columns:1fr 1.08fr;gap:12px;
+  padding:12px 12px max(12px,env(safe-area-inset-bottom));
+  background:var(--composer);border-top:1px solid var(--divider);
+}
+.sb-footer button {height:48px;font-size:17px;font-weight:600;border-radius:6px;background:var(--paper)}
+.dark .sb-footer button {background:#303134}
+.sb-footer button:first-child {background:#388af9;color:#fff}
+
+/* Corporate contacts share the directory cards and the pinned action bar. */
+.contact-detail .page-body{display:flex;flex-direction:column;padding:8px 12px 0;gap:12px}
+.contact-detail .sb-fields{margin:0;flex:none}
+.sender-archive .page-body{padding:0 12px}
+.sender-archive .contact-identity{display:flex;align-items:center;overflow-wrap:anywhere}
+.sender-archive .sb-field{border-top:1px solid var(--pref-rule);color:var(--muted);font-size:14px}
+.contact-identity{width:100%;gap:16px;padding:16px 0;font-size:18px}
+.contact-identity .ava{height:65px;width:65px;border-radius:9px}
+.contact-identity b{display:flex;align-items:center;gap:5px;font-weight:600}
+.gender-icon{flex:none;stroke:none}
+.contact-links{display:flex;position:relative;height:49px;align-items:center}
+.contact-links:before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  transform:scaleY(.5);background:var(--pref-rule);
+}
+.contact-links:after{
+  content:"";position:absolute;left:50%;height:16px;width:1px;
+  transform:scaleX(.5);background:var(--pref-rule);
+}
+.contact-links button{height:100%;flex:1;justify-content:flex-start;gap:clamp(6px,3vw,12px);font-size:14px}
+.contact-links button+button{padding-left:16px}
+.contact-links svg{width:19px;height:19px;color:var(--muted)}
+.contact-detail .sb-field{min-height:50px}
+.contact-detail .sb-field>span:first-child:not(.grow){width:60px;flex:none}
+.contact-detail .sb-field .grow{white-space:normal}
+.contact-detail .sb-field .grow svg{margin:0 0 0 3px;vertical-align:-2px}
+.contact-detail .contact-dept{min-height:63px;line-height:20px}
+.contact-dept small{margin-top:1px;line-height:17px;color:var(--pref-sub)}
+.contact-email{color:#426da8}
+.dark .contact-email{color:#678ec0}
+.contact-invite{
+  display:flex;justify-content:center;gap:5px;align-items:center;
+  flex:none;margin-top:auto;padding:24px 0;line-height:20px;
+  color:var(--pref-sub);font-size:14px;white-space:nowrap;
+}
+.contact-invite span{color:var(--pref-on)}
+.contact-detail .sb-footer{grid-template-columns:1fr 1fr 1.12fr}
+.self-detail .sb-footer{grid-template-columns:1fr}
+.self-detail .contact-links:after{display:none}
+.self-detail .contact-links button svg:last-child{color:var(--pref-next);margin-right:-5px}
+.self-detail .contact-links button{gap:13px}
+.self-detail .contact-dept:has(small)>span:first-child{padding-bottom:18px}
+@media(max-width:335px){
+  .contact-links button{gap:6px;font-size:13px}
+  .contact-detail .sb-footer{gap:8px}
+  .contact-detail .sb-footer button{font-size:16px}
+}
+.student-personal-page .sb-info-row > span:first-child {
+  display:block;flex:1;min-width:0;
+}
+.student-personal-page .sb-info-row > svg {color:var(--pref-next);margin-right:-5px;stroke-width:2}
+.student-personal-page .sb-info-row {padding-block:6px;gap:32px}
+.student-personal-page .sb-info-row small {
+  display:block;color:var(--pref-sub);font-size:14px;
+  margin-top:9px;line-height:1.2;
+}
+.student-personal-page .sb-info-row:has(small) {min-height:88px}
+.student-personal-page .row .switch {flex:none}
+.sb-tag-options {display:flex;flex-wrap:wrap;gap:10px;padding:16px}
+.sb-tag-options button {
+  max-width:100%;overflow-wrap:anywhere;
+  padding:6px 12px;border-radius:6px;background:var(--paper);
+  font-size:14px;
+}
+.sb-tag-options .picked {background:var(--active);color:var(--blue)}
+@media(max-width:335px){
+  .student-list-page header .ib {width:38px}
+  .student-list-page .sb-add {width:48px}
+  .sb-field-title {width:70px}
+  .sb-field {font-size:15px}
+}

@@ -1,0 +1,44 @@
+/* Keep the header, chat, and every modal in the same visible viewport.
+   The shared styles already reserve --safe-top for the status bar. */
+:root {
+  --pwa-left:env(safe-area-inset-left,0px);
+  --pwa-right:env(safe-area-inset-right,0px);
+  --pwa-bottom:env(safe-area-inset-bottom,0px);
+  --pwa-top:0px;
+  --pwa-height:100vh;
+  overflow:hidden;
+  overscroll-behavior:none;
+}
+:root[data-keyboard] {--pwa-bottom:0px}
+body,.layer {top:var(--pwa-top);height:var(--pwa-height);bottom:auto}
+#app,.layer {padding-left:var(--pwa-left);padding-right:var(--pwa-right)}
+@media(max-width:819px) {
+  #detail {left:var(--pwa-left);right:var(--pwa-right)}
+}
+#toast {
+  bottom:auto;top:calc(var(--pwa-top) + var(--pwa-height) * .77);
+  transform:translate(-50%,-100%);
+}
+#rail nav {height:calc(56px + var(--pwa-bottom));padding-bottom:var(--pwa-bottom)}
+#composer {padding-bottom:var(--pwa-bottom)}
+.layer:is(.popup,.chat-pop,.filter-pop,.student-info-roles,.drop) {padding-bottom:var(--pwa-bottom)}
+.drop .surface {overflow:auto}
+/* Pages with their own footer already inset their buttons. */
+.page-body:last-child:not(.prefs-page .page-body),.biz-scroll,.signature-content {
+  margin-bottom:var(--pwa-bottom);
+}
+.sheet:not(.dialog,.student-info-editor,.gs-prefix-editor)>.surface {
+  padding-bottom:var(--pwa-bottom);
+}
+/* In landscape the keyboard can leave very little space for long drafts. */
+[data-keyboard] #composer {max-height:72%;overflow-y:auto}
+[data-keyboard] #draft {max-height:clamp(36px,calc(var(--pwa-height) - var(--safe-top) - 180px),116px)}
+[data-keyboard] .org-create.dialog footer {padding-bottom:0}
+[data-keyboard] :is(.student-info-editor,.gs-prefix-editor).sheet .surface {padding-bottom:11px}
+[data-keyboard] .pm-page .pm-footer {padding-bottom:12px}
+@supports (-webkit-touch-callout:none) {
+  button,img,.history video {-webkit-touch-callout:none}
+  /* Prevent automatic zoom when focusing compact input fields in Safari. */
+  #layers :is(input,textarea):not([type=checkbox],[type=radio]) {font-size:max(16px,1em)}
+  body[data-font-size=small] #draft {font-size:16px}
+}

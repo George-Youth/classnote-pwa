@@ -1,0 +1,90 @@
+/* Settings, General and storage share the same full-width grouped list. */
+.prefs-page{
+  --pref-bg:#f3f4f6;--pref-cell:#fff;--pref-rule:#e4e5e8;--pref-next:#babcc1;
+  --pref-sub:#8a8d95;--pref-off:#d7d9de;--pref-on:#3587f7;
+}
+.dark .prefs-page{
+  --pref-bg:#000;--pref-cell:#191919;--pref-rule:#303032;--pref-next:#45464a;
+  --pref-sub:#737479;--pref-off:#303134;--pref-on:#3489ff;--red:#fa5146;
+  color:#ededee;
+}
+.prefs-page .surface{background:var(--pref-bg)}
+.prefs-page header{
+  justify-content:flex-start;min-height:48px;padding:0;border:none;background:var(--pref-bg);
+}
+.prefs-page header .ib:first-child{margin:0;width:44px;height:48px}
+.prefs-page header .ib:first-child svg{stroke-width:1.5}
+.prefs-page header strong{
+  position:static;transform:none;margin-left:4px;font-size:17px;font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.prefs-page header .ib:last-child{margin:0 0 0 auto}
+.prefs-page .page-body{scrollbar-width:none;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.prefs-page .page-body::-webkit-scrollbar{display:none}
+.prefs-page .block{margin-top:8px;background:var(--pref-cell);box-shadow:0 .5px var(--pref-rule)}
+.prefs-page h4{margin:0;padding:9px 17px;color:var(--pref-sub);line-height:18px;font-size:13.5px}
+.prefs-page h4+.block{margin-top:0}
+.prefs-page .row{
+  padding:12px 14px 12px 16px;min-height:50px;font-size:16px;line-height:1.28;
+  font-weight:400;background:var(--pref-cell);gap:14px;
+}
+.prefs-page .row:active{background:var(--press)}
+.prefs-page .row:not(:last-child):after{left:17px;background:var(--pref-rule);transform:scaleY(.5);transform-origin:bottom}
+.prefs-page .row>span:first-child{min-width:0;flex-shrink:1}
+.prefs-page .row .right{font-size:14px;gap:9px;color:var(--pref-sub)}
+.prefs-page .row .right svg{color:var(--pref-next);opacity:1;width:18px;height:18px;margin-right:-5px;stroke-width:2}
+.prefs-page .row[role=switch]{gap:clamp(14px,12vw,66px)}
+.prefs-page .switch{height:26px;width:42px;background:var(--pref-off);position:relative}
+.prefs-page .switch:after{height:20px;width:20px;top:3px;left:3px}
+.prefs-page .switch.on{background:var(--pref-on)}
+.prefs-page .switch.on:after{left:19px}
+.pref-choices .menu-item{padding:0 20px;gap:13px}
+.pref-choices .menu-item svg{stroke-width:2.3}
+.pref-fontSize [data-val=small]{font-size:14px}
+.pref-fontSize [data-val=large]{font-size:18px}
+.pref-fontSize [data-val=xlarge]{font-size:20px}
+@media(max-height:440px){
+  .prefs-page header,.prefs-page header .ib:first-child{height:44px;min-height:44px}
+}
+
+/* The current background and the choices use the same palette. */
+body{
+  --pref-default:#ededee;--pref-blue:#e1ecf5;--pref-green:#e2efe8;
+  --pref-sand:#f3ebdc;--pref-lilac:#ece7f3;
+}
+body.dark{
+  --pref-default:#000;--pref-blue:#111d29;--pref-green:#101e1a;
+  --pref-sand:#211b14;--pref-lilac:#1e1927;
+}
+.pref-swatch{
+  display:block;width:28px;height:28px;border-radius:5px;box-shadow:inset 0 0 0 1px #8884;
+  background-color:var(--pref-default);
+}
+body[data-chat-background=blue],.pref-choices [data-val=blue]{--history:var(--pref-blue)}
+body[data-chat-background=green],.pref-choices [data-val=green]{--history:var(--pref-green)}
+body[data-chat-background=sand],.pref-choices [data-val=sand]{--history:var(--pref-sand)}
+body[data-chat-background=lilac],.pref-choices [data-val=lilac]{--history:var(--pref-lilac)}
+.pref-choices [data-val=default]{--history:var(--pref-default)}
+.pref-choices .pref-swatch,#detail .history{background-color:var(--history)}
+
+/* Increase line boxes along with list text so names and previews never overlap. */
+body[data-font-size=small]{--reader-step:-2px}
+body[data-font-size=large]{--reader-step:2px}
+body[data-font-size=xlarge]{--reader-step:4px}
+body[data-font-size]:not([data-font-size=normal]) .list-info{height:calc(72px + 2 * var(--reader-step))}
+body[data-font-size]:not([data-font-size=normal]) .list-line{line-height:calc(21px + var(--reader-step))}
+body[data-font-size]:not([data-font-size=normal]) .list-line .name,
+body[data-font-size]:not([data-font-size=normal]) .bubble{font-size:calc(16px + var(--reader-step))}
+body[data-font-size]:not([data-font-size=normal]) .list-line .preview{
+  font-size:calc(13px + var(--reader-step));line-height:calc(17px + var(--reader-step));
+}
+body[data-font-size]:not([data-font-size=normal]) .translated,
+body[data-font-size]:not([data-font-size=normal]) .voice-transcript,
+body[data-font-size]:not([data-font-size=normal]) .pin .grow{font-size:calc(15px + var(--reader-step))}
+body[data-font-size]:not([data-font-size=normal]) .quote-ref,
+body[data-font-size]:not([data-font-size=normal]) .notice,
+body[data-font-size]:not([data-font-size=normal]) .sender-name{font-size:calc(13px + var(--reader-step))}
+body[data-font-size]:not([data-font-size=normal]) #draft{
+  font-size:calc(16px + var(--reader-step));line-height:calc(22px + var(--reader-step));
+  min-height:max(36px,calc(36px + var(--reader-step)));
+}

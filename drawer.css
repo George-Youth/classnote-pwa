@@ -1,0 +1,250 @@
+.layer.drawer {
+  justify-content:flex-start;
+  background:transparent;
+  touch-action:pan-y;
+  overflow:hidden;
+}
+#drawer-shade {position:fixed;inset:0;z-index:2;pointer-events:none;background:#0005;opacity:0}
+.dark #drawer-shade {background:rgba(78,78,78,.4)}
+.drawer-open #drawer-shade {opacity:1}
+#drawer-corner {display:none}
+.drawer > .surface {
+  width:min(92vw,400px);
+  height:100%;
+  overflow:hidden;
+  overflow:clip;
+  background:var(--list);
+  box-shadow:4px 0 16px #0001;
+}
+.drawer-inner {
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  height:100%;
+  padding:15px 0 calc(33px + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:none;
+  color:var(--ink);
+  background:var(--list);
+}
+.drawer-inner::-webkit-scrollbar {display:none}
+.drawer-inner > * {flex:none}
+.drawer-head {
+  display:flex;
+  gap:8px;
+  align-items:flex-start;
+  padding:0 16px 20px 28px;
+}
+.drawer-user {
+  flex:1;
+  min-width:0;
+  gap:16px;
+  justify-content:flex-start;
+}
+.drawer-user .ava {width:64px;height:64px;border-radius:9px}
+.drawer-details {
+  min-width:0;
+  align-self:stretch;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding-bottom:7px;
+}
+.drawer-details b,.drawer-details small {
+  display:flex;
+  align-items:center;
+  gap:1px;
+  font-size:18px;
+  line-height:22px;
+  text-align:left;
+}
+.drawer-details b svg {stroke-width:2.5}
+.drawer-details b:only-child {margin:auto 0}
+.drawer-details small {font-size:13.5px;color:#626569;gap:2px;line-height:19px}
+.drawer-assist {
+  flex:none;
+  height:36px;
+  width:108px;
+  gap:6px;
+  border-radius:20px;
+  background:linear-gradient(110deg,#f1f6ff,#fafafa);
+  border:1px solid var(--line);
+  font-size:15px;
+  white-space:nowrap;
+}
+.drawer-assist i {
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:linear-gradient(#4484f4,#42dcf6);
+  -webkit-mask:radial-gradient(circle,transparent 4px,#000 5px);
+  mask:radial-gradient(circle,transparent 4px,#000 5px);
+}
+.drawer-card {
+  height:53px;
+  margin:0 20px 14px;
+  padding-left:4px;
+  border-block:1px solid var(--line);
+  gap:8px;
+  justify-content:flex-start;
+  font-size:15px;
+}
+.drawer-inner > .drawer-org-list {
+  flex:1 1 auto;
+  min-height:68px;
+  overflow-y:auto;
+  scrollbar-width:none;
+}
+.drawer-org-list::-webkit-scrollbar {display:none}
+.drawer-org {
+  display:flex;
+  width:100%;
+  justify-content:flex-start;
+  height:68px;
+  padding:0 25px 0 24px;
+  gap:20px;
+  font-weight:500;
+  font-size:18px;
+}
+.drawer-org.current {background:linear-gradient(105deg,#ebf2ff,#f9fbfe)}
+.drawer-org i {
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:36px;
+  height:36px;
+  border-radius:8px;
+  background:var(--active);
+}
+.drawer-org.current i {background:#fff}
+.drawer-org > svg {margin-left:auto;stroke-width:2.1}
+.drawer-actions {margin:auto 24px 0;padding-top:24px}
+.drawer-actions button {
+  display:flex;
+  height:40px;
+  width:100%;
+  gap:12px;
+  text-align:left;
+  justify-content:flex-start;
+  font-size:16px;
+  color:#484b51;
+}
+.drawer-actions svg {margin-left:-2px}
+.drawer-actions .drawer-more {
+  height:48px;
+  margin-bottom:8px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.dark .drawer-details small,.dark .drawer-actions button {color:#ccc}
+.dark .drawer-assist {background:linear-gradient(110deg,#19191a,#0d0d0e);border-color:#242425;color:#e6e6e7}
+.dark .drawer-card {color:#e6e6e7}
+.dark .drawer-card svg {color:#fff}
+.dark .drawer-org.current {background:linear-gradient(105deg,#252525,#0c0c0c)}
+@media(max-height:480px){
+  .drawer-inner > .drawer-org-list {flex:none;overflow:visible}
+}
+
+.biz-page > .surface,.external-card > .surface {
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  height:100%;
+  border-radius:10px 10px 0 0;
+  background:var(--bg);
+}
+.dark .biz-page > .surface {background:#000}
+.dark .external-card > .surface {background:#252628}
+.biz-close {
+  flex:none;
+  width:46px;
+  height:48px;
+}
+.biz-close svg {stroke-width:1.8}
+.biz-scroll {
+  flex:1;
+  padding:16px;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+.biz-panel,.biz-tile {background:var(--paper);border-radius:10px}
+.biz-panel {padding:20px 16px 0}
+.biz-top,.biz-name {display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.biz-org {
+  min-width:0;
+  height:23px;
+  gap:3px;
+  color:var(--muted);
+  font-size:17px;
+}
+.biz-org.blue {color:var(--blue)}
+.biz-photo {flex:none}
+.biz-photo .ava {width:54px;height:54px;border-radius:3px}
+.biz-name {
+  width:100%;
+  align-items:center;
+  font-size:22px;
+  margin:23px 0 16px;
+  height:45px;
+  font-weight:500;
+}
+.biz-signature {
+  display:flex;
+  width:100%;
+  min-height:60px;
+  padding:13px 0;
+  gap:8px;
+  justify-content:flex-start;
+  border-top:1px solid var(--divider);
+  text-align:left;
+  overflow-wrap:anywhere;
+  font-size:16px;
+}
+.biz-signature.blank {color:var(--muted)}
+.biz-signature svg {color:var(--summary)}
+.dark .biz-signature {border-color:#303133}
+.dark .biz-signature.blank {color:#56575b}
+.biz-links {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin-top:16px;
+}
+.biz-tile {
+  flex-direction:column;
+  align-items:flex-start;
+  padding:0 20px;
+  gap:12px;
+  height:104px;
+  font-size:16px;
+  color:#505358;
+}
+.dark .biz-tile {color:#bfc0c2}
+@media(max-width:819px){
+  #rail,.chats,.drawer-inner,.drawer-org-list {touch-action:pan-y}
+  .drawer > .surface {box-shadow:none}
+  body.drawer-open #app {transform:translate3d(min(92vw,400px),0,0)}
+  /* Round just the leading corner, without repainting the full chat list
+     for a changing clip. This small cutout travels with the foreground. */
+  #drawer-corner {
+    display:block;position:absolute;top:0;left:0;z-index:3;
+    width:min(10vw,40px);height:min(10vw,40px);fill:var(--list);
+    transform-origin:0 0;transform:scale(0);pointer-events:none;
+  }
+  .drawer-open #drawer-corner {transform:scale(1)}
+}
+@media(min-width:820px){
+  .biz-page > .surface,.external-card > .surface {max-width:470px;max-height:90%;border-radius:12px;overflow:hidden}
+}
+@media(max-width:350px){
+  .drawer-head {padding-left:18px;padding-right:12px}
+  .drawer-user {gap:10px}
+  .drawer-user .ava {width:57px;height:57px}
+  .drawer-assist {width:94px;font-size:14px}
+}
+@media(max-width:300px){
+  .drawer-head {flex-wrap:wrap}
+  .drawer-user {flex:1 0 100%}
+}

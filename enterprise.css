@@ -1,0 +1,52 @@
+.org-page .org-links .row > span:first-child,
+.org-page .row.current > span:first-child svg {color:var(--blue)}
+.org-page .row.current > span:first-child svg {stroke-width:2.4}
+.org-page .row > span:first-child {overflow-wrap:anywhere}
+#app.no-enterprise #detail {display:none}
+#app.no-enterprise #rail {max-width:none;border:0}
+@media(max-width:819px){
+  .org-create.dialog .surface{width:100%;border-radius:15px 15px 0 0}
+  .org-create.dialog footer{padding-bottom:env(safe-area-inset-bottom)}
+}
+.org-welcome {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:100%;padding:28px 20px max(28px,10vh);
+}
+.org-welcome svg {color:var(--selected)}
+.org-welcome h3 {margin:14px 0 24px;font-size:17px;font-weight:500}
+.org-welcome .primary {min-width:196px;min-height:44px;border-radius:6px;background:#3486f6}
+
+.org-swipe{
+  --org-action:66px;
+  --org-offset:0px;
+  overflow:hidden;
+  touch-action:pan-y;
+}
+.org-swipe.open{--org-offset:calc(0px - var(--org-action))}
+.org-track{position:relative;transform:translateX(var(--org-offset))}
+.org-delete{
+  position:absolute;
+  left:100%;
+  top:0;
+  bottom:0;
+  width:var(--org-action);
+  background:#ed4640;
+  color:white;
+  font-size:16px;
+  visibility:hidden;
+}
+.dark .org-delete{background:#dc403a}
+.org-swipe.open .org-delete,.org-swipe.dragging .org-delete{visibility:visible}
+.org-swipe:last-child .row:after{display:none}
+/* Keep the name readable while the delete button replaces the row's trailing action. */
+.org-page .org-swipe .row > span:first-child{
+  transform:translateX(calc(0px - var(--org-offset)));
+  max-width:calc(100% - var(--org-action));
+}
+.org-page .org-swipe.open .right,.org-page .org-swipe.dragging .right{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .org-swipe:not(.dragging) .org-track,
+  .org-page .org-swipe:not(.dragging) .row > span:first-child{transition:transform .18s ease-out}
+  .org-page .org-swipe .right{transition:opacity .14s}
+  .org-swipe:not(.open):not(.dragging) .org-delete{transition:visibility 0s .18s}
+}

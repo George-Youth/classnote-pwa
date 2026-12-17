@@ -1,0 +1,93 @@
+/* Home search keeps its category strip above the scrolling results. */
+.global-search,.find-messages{
+  --find-panel:#fff;--find-gap:#f3f4f6;--find-chip:#f4f5f6;
+  --find-hint:#767a80;--find-text:#525860;--find-link:#2178ed;
+}
+.dark .global-search,.dark .find-messages{
+  --find-panel:#18191b;--find-gap:#000;--find-chip:#17181a;
+  --find-hint:#8e9094;--find-text:#c5c6c9;--find-link:#3693fa;
+}
+.page.global-search header{border-bottom:none;padding-right:4px}
+.global-search header input{font-size:17px;line-height:24px}
+.global-search header input::-webkit-search-cancel-button{display:none}
+.global-search .find-clear{width:44px;height:44px;flex:none}
+.find-clear svg{background:var(--muted);border-radius:50%;padding:2px;width:17px;height:17px;color:var(--list);stroke-width:2.7}
+.dark .find-clear svg{background:#595a5f}
+.find-tabs,.find-filters{
+  flex:none;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;overscroll-behavior-x:contain;white-space:nowrap;
+}
+.find-tabs::-webkit-scrollbar,.find-filters::-webkit-scrollbar{display:none}
+.find-tabs{
+  position:relative;height:44px;padding:0 14px;gap:clamp(22px,6.95vw,29px);
+  box-shadow:inset 0 -.5px var(--divider);
+}
+.find-tabs button{
+  height:100%;flex:none;position:relative;font-size:14px;line-height:22px;
+  color:var(--find-hint);font-weight:400;
+}
+.find-tabs button:before{content:"";position:absolute;inset:0 -10px}
+.find-tabs button[aria-selected=true]{font-weight:600;color:var(--ink)}
+.find-tabs i{
+  position:absolute;bottom:0;left:0;height:3px;background:var(--find-link);border-radius:2px;pointer-events:none;
+}
+@media(prefers-reduced-motion:no-preference){
+  .find-tabs.changed i{transition:transform .24s ease-out,width .24s ease-out}
+}
+.find-filters{gap:8px;padding:12px 16px 6px}
+.find-filters button{gap:4px;flex:none;height:32px;font-size:14px;background:var(--find-chip);color:var(--find-text);border-radius:6px;padding:0 11px}
+.find-filters button.chosen{background:var(--active);color:var(--find-link)}
+.find-filters button.blue{background:transparent;color:var(--find-link)}
+.find-filters .cut{max-width:124px}
+.global-search .page-body,.find-messages .page-body{background:var(--list);overflow-x:hidden;touch-action:pan-y;scrollbar-width:none}
+.global-search .page-body::-webkit-scrollbar{display:none}
+.global-search #results{min-height:100%}
+.global-search .find-start{padding-top:96px}
+.find-smart{
+  height:36px;background:var(--find-chip);font-size:15px;line-height:21px;gap:4px;
+  margin:0 auto;border-radius:18px;padding:0 12px 0 14px;color:var(--find-hint);display:flex;
+}
+.find-smart svg:last-child{color:var(--find-text)}
+.global-search .empty{padding-top:min(112px,16vh)}
+.find-section{background:var(--find-panel)}
+.find-section+.find-section,.find-section h4:not(:first-child),.find-section .sb-caption:not(:first-child){
+  border-top:6px solid var(--find-gap)
+}
+.find-section h4,.find-section .sb-caption{
+  margin:0;height:auto;padding:12px 16px 3px;line-height:18px;
+  font-size:14px;font-weight:500;color:var(--find-hint);border-top:0;
+}
+.find-history-only .find-history{background:var(--list)}
+.find-row{
+  width:100%;height:72px;display:flex;align-items:center;gap:12px;padding:0 16px;min-width:0;
+  text-align:left;justify-content:flex-start;position:relative;font-size:16px;
+  background:transparent;line-height:22px;
+}
+.find-row:active,.find-more:active,.find-card:active{background:var(--press)}
+.find-row+.find-row:before,.find-contact+.find-row:before,.find-contact+.find-contact:before,.find-row+.find-contact:before{
+  content:"";height:1px;position:absolute;left:76px;right:16px;top:0;transform:scaleY(.5);background:var(--divider)
+}
+.find-row>.ava,.find-glyph{width:48px;height:48px;border-radius:7px}
+.find-row .face{flex:none;width:48px;height:48px}
+.find-info{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px}
+.find-line{display:flex;align-items:center;gap:3px}
+.find-info small{line-height:18px;font-size:13px;color:var(--summary)}
+.find-info .wx{flex:none;font-size:13px}
+.find-line time{padding-left:5px;color:var(--find-hint);font-size:12px}
+.find-info mark{background:transparent;color:var(--find-link)}
+.find-contact{display:flex;align-items:center;position:relative}
+.find-contact .find-row{flex:1;padding-right:0}
+.find-card{width:48px;height:60px;flex:none}
+.find-card,.find-row>svg{color:var(--muted)}
+.find-more{
+  display:flex;justify-content:space-between;width:calc(100% - 32px);margin:0 16px;
+  height:41px;border-top:.5px solid var(--divider);color:var(--find-link);font-size:14px;
+}
+.find-more svg{color:var(--muted)}
+.find-glyph{
+  display:grid;place-items:center;flex:none;color:white;background:linear-gradient(20deg,#1fb751,#4ac96c)
+}
+.find-docs .find-glyph,.find-apps .find-row[data-do=remarkManager] .find-glyph{background:linear-gradient(20deg,#317bea,#65aaff)}
+.find-apps .find-row[data-do=myClasses] .find-glyph{background:linear-gradient(22deg,#069c94,#1bc9ad)}
+.find-thread{background:var(--find-panel)}
+.find-messages header strong{max-width:68%;text-overflow:ellipsis;overflow:hidden}

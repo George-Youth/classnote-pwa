@@ -1,0 +1,34 @@
+.usage-page,.manage-storage{--usage-sub:#70737c}
+.dark .usage-page,.dark .manage-storage{--usage-sub:#898a8e}
+.usage-page p,.manage-hint{font-size:14px;line-height:1.5;color:var(--usage-sub)}
+.usage-total{padding:20px 28px 28px;font-size:16px}
+.usage-total div{font-size:40px;line-height:1.35;margin:4px 0;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.usage-card{border-radius:9px;margin:0 12px;background:var(--paper);padding:0 20px}
+.usage-item{padding:26px 0;display:flow-root}
+.usage-item+.usage-item{border-top:.5px solid var(--pref-rule)}
+.usage-item b{font-size:14px;font-weight:600}
+.usage-size{font-size:25px;line-height:1.35;margin-top:2px}
+.usage-btn{margin:2px 0 8px 8px;float:right;height:33px;width:80px;border-radius:4px;background:var(--bg);color:var(--blue);font-size:15px;font-weight:500}
+.dark .usage-btn{background:#393a3e;color:var(--pref-on)}
+.usage-btn[data-do=clearCache]{background:var(--pref-on);color:white}
+.usage-item p{clear:both;margin-top:2px}
+.usage-page .usage-foot{margin:12px 24px 16px;font-size:13px}
+
+.usage-options{padding:8px 0 14px}
+.usage-options label{display:flex;justify-content:space-between;background:var(--pref-cell);align-items:center;padding:0 16px}
+.usage-options select{height:51px;text-align:right;color:var(--blue);font-size:15px}
+.usage-options option{color:var(--ink);background:var(--paper)}
+.manage-hint{margin:12px 16px 0}
+.record-item{display:flex;width:100%;padding:12px 16px;gap:10px;background:var(--pref-cell);position:relative}
+.record-item:not(:last-child):after{content:"";position:absolute;left:104px;right:0;bottom:0;height:.5px;background:var(--pref-rule)}
+.record-item .check{margin:0}
+.record-item[aria-pressed=true] .check{background:var(--pref-on);border-color:var(--pref-on);color:white}
+.record-item small{display:block;font-size:13px;color:var(--usage-sub);white-space:nowrap}
+.record-item .grow small{margin-top:3px}
+.usage-footer{display:flex;align-items:center;flex:none;gap:8px;padding:10px 16px max(10px,env(safe-area-inset-bottom));border-top:.5px solid var(--pref-rule);background:var(--pref-cell)}
+.usage-footer .grow{text-align:center;color:var(--usage-sub);font-size:13px}
+.usage-footer .primary{min-height:36px;padding:6px 13px}
+@media(max-width:350px){
+  .record-item,.usage-footer{padding-inline:10px;gap:7px}
+  .usage-total div{font-size:36px}
+}

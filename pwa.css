@@ -1,0 +1,15 @@
+.pwa-intro .surface{overflow:auto;max-width:520px;border-radius:20px 20px 0 0}
+.pwa-guide{padding:24px 20px 16px;background:var(--paper);font-size:16px;line-height:1.6}
+.pwa-guide>div{display:flex;gap:14px;align-items:center}
+.pwa-guide img{border-radius:13px;box-shadow:0 0 0 1px var(--line)}
+.pwa-guide h3{margin:0;font-size:18px;line-height:1.35}
+.pwa-guide small,.pwa-guide p{display:block;color:var(--nav-text);font-size:14px}
+.pwa-guide small{margin-top:4px}
+.pwa-guide p{margin:16px 0 19px}
+.pwa-steps{padding:15px 0 4px;margin:17px 0 0;border-top:1px solid var(--line);list-style:none;counter-reset:steps}
+.pwa-steps li{position:relative;padding-left:34px;margin:9px 0;line-height:1.6}
+.pwa-steps li::before{counter-increment:steps;content:counter(steps);position:absolute;left:0;top:2px;background:var(--active);color:var(--blue);font-size:14px;font-weight:600;width:22px;line-height:22px;text-align:center;border-radius:50%}
+.pwa-steps svg{vertical-align:-3px;color:var(--blue)}
+.pwa-guide button{width:100%;min-height:46px;border-radius:9px}
+.pwa-guide button.blue{margin-top:5px}
+.pwa-guide button:disabled{opacity:.6}

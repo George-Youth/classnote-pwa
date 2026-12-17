@@ -1,0 +1,47 @@
+.phrase-manager .phrase-mode{
+  margin-left:auto;padding:0 17px;height:48px;font-size:16px;
+}
+.phrase-manager .search{
+  flex:none;width:auto;margin:6px 14px 4px;height:38px;border-radius:8px;
+  background:var(--pref-cell);
+}
+.phrase-manager .page-body{padding:0 14px 16px}
+.phrase-manager h4{
+  margin:0;padding:16px 4px 8px;color:var(--summary);font-size:14px;overflow-wrap:anywhere;
+}
+.dark .phrase-manager h4{color:#999ba1}
+.phrase-card{border-radius:12px;overflow:hidden;background:var(--pref-cell)}
+.phrase-line{display:flex;align-items:stretch;position:relative}
+.phrase-line+.phrase-line:before{
+  position:absolute;content:"";height:1px;background:var(--pref-rule);top:0;left:16px;right:0;
+  transform:scaleY(.6);transform-origin:top;
+}
+.phrase-line>button{
+  flex:1;min-width:0;min-height:53px;gap:9px;padding:13px 12px 13px 16px;
+  line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.phrase-line>button:active{background:var(--press)}
+.phrase-line>button svg{color:var(--subtle);stroke-width:1.7}
+.phrase-line>label{display:grid;place-items:center;width:45px}
+.phrase-line>label+button{padding-left:0}
+.phrase-line>label+button svg{color:var(--blue)}
+.phrase-footer{
+  display:flex;flex:none;gap:14px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+  background:var(--pref-bg);box-shadow:0 -1px var(--pref-rule);
+}
+.phrase-footer .primary{
+  flex:1;min-height:47px;gap:6px;border-radius:9px;background:var(--pref-on);font-size:17px;
+}
+.phrase-footer [data-do=phraseSelectAll]{min-width:74px}
+.phrase-footer [data-do=phraseDelete]{background:#df4242}
+.phrase-content{padding:13px 16px 9px}
+.phrase-content textarea{display:block;width:100%;line-height:1.55}
+.phrase-content small{display:block;text-align:right;color:var(--muted);font-size:13px}
+.phrase-random{
+  display:flex;align-items:center;gap:8px;min-height:49px;padding:0 16px;
+  border-top:1px solid var(--line);font-size:15px;
+}
+.phrase-random label,.phrase-random button{display:flex;align-items:center;min-height:46px;gap:8px}
+.phrase-random label{flex:1}
+.phrase-random button{gap:3px;font-size:14px}
+.phrase-random small{color:var(--muted);font-size:14px}
